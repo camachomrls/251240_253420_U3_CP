@@ -30,10 +30,10 @@ public class Main {
                 case "5" -> visualizarEstructuraArbol(arbol);
                 case "6" -> cargarDatosEjemplo(arbol);
                 case "0" -> {
-                    System.out.println("\nSaliendo del sistema de Control Escolar. ¡Hasta luego!");
+                    System.out.println("\nSaliendo...");
                     continuar = false;
                 }
-                default -> System.out.println("\n[Aviso] Opción no válida. Elija un número del 0 al 6.");
+                default -> System.out.println("\nOpción no válida. Elija un número del 0 al 6.");
             }
         }
     }
@@ -53,25 +53,62 @@ public class Main {
 
     private static void agregarEstudiante(ArbolBinarioAlumnos arbol, Scanner scanner) {
         System.out.println("\n--- Agregar nuevo estudiante ---");
-        String matricula = leerTextoNoVacio(scanner, "Matrícula: ");
-        if (matricula == null) {
-            return;
+
+        int matricula;
+        while (true) {
+            System.out.print("Matrícula (entero mayor a 0): ");
+            try {
+                matricula = Integer.parseInt(scanner.nextLine().trim());
+                if (matricula > 0) {
+                    break;
+                }
+                System.out.println("Error: Ingresa un número entero válido mayor a 0.");
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Ingresa un número entero válido mayor a 0.");
+            }
         }
-        String nombre = leerTextoNoVacio(scanner, "Nombre completo: ");
-        if (nombre == null) {
-            return;
+
+        String nombre;
+        while (true) {
+            System.out.print("Nombre completo: ");
+            nombre = scanner.nextLine();
+            if (!nombre.trim().isEmpty()) {
+                nombre = nombre.trim();
+                break;
+            }
+            System.out.println("Error: El nombre no puede quedar vacío.");
         }
-        Integer cuatrimestre = leerEnteroMinimo(scanner, "Cuatrimestre (1 o mayor): ", 1);
-        if (cuatrimestre == null) {
-            return;
+
+        int cuatrimestre;
+        while (true) {
+            System.out.print("Cuatrimestre (entero mayor o igual a 1): ");
+            try {
+                cuatrimestre = Integer.parseInt(scanner.nextLine().trim());
+                if (cuatrimestre >= 1) {
+                    break;
+                }
+                System.out.println("Error: Ingresa un número entero válido mayor o igual a 1.");
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Ingresa un número entero válido mayor o igual a 1.");
+            }
         }
-        Integer prorrogas = leerEnteroMinimo(scanner, "Cantidad de prórrogas pendientes (0 o mayor): ", 0);
-        if (prorrogas == null) {
-            return;
+
+        int prorrogas;
+        while (true) {
+            System.out.print("Cantidad de prórrogas pendientes (entero mayor o igual a 0): ");
+            try {
+                prorrogas = Integer.parseInt(scanner.nextLine().trim());
+                if (prorrogas >= 0) {
+                    break;
+                }
+                System.out.println("Error: Ingresa un número entero válido mayor o igual a 0.");
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Ingresa un número entero válido mayor o igual a 0.");
+            }
         }
 
         try {
-            Alumno nuevo = new Alumno(matricula, nombre, cuatrimestre, prorrogas);
+            Alumno nuevo = new Alumno(String.valueOf(matricula), nombre, cuatrimestre, prorrogas);
             if (arbol.insertar(nuevo)) {
                 System.out.println("[Éxito] Estudiante registrado correctamente en el árbol: " + nuevo);
             } else {

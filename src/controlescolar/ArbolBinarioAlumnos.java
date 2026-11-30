@@ -46,7 +46,6 @@ public class ArbolBinarioAlumnos {
         } else if (comparacion > 0) {
             actual.setDerecho(insertarRecursivo(actual.getDerecho(), alumno, insertado));
         }
-        // Si comparacion == 0, la matrícula ya existe y no se duplica.
         return actual;
     }
 
